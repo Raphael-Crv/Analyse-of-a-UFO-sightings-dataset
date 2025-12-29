@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Mauricio">
+
+<title>Matplotlib Demo</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="notebook_files/libs/clipboard/clipboard.min.js"></script>
+<script src="notebook_files/libs/quarto-html/quarto.js"></script>
+<script src="notebook_files/libs/quarto-html/popper.min.js"></script>
+<script src="notebook_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="notebook_files/libs/quarto-html/anchor.min.js"></script>
+<link href="notebook_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="notebook_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="notebook_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="notebook_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="notebook_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="notebook.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Matplotlib Demo</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Mauricio </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="aeda22a1-31cd-4fef-8c25-9aff03a748eb" class="cell" data-executioncancelledat="null" data-executiontime="1684" data-lastexecutedat="1727203080845" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="import pandas as pd import numpy as np import matplotlib.pyplot as plt" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Ler dados</p>
+<div id="fe9ca73f-3543-430c-9e5a-a7b8d7a837f8" class="cell" data-executioncancelledat="null" data-executiontime="737" data-lastexecutedat="1727203081584" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="imdb_filmes = pd.read_csv(&quot;https://eps7008ufsc.netlify.app/pydata3//imdb_filmes.csv&quot;)" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>imdb_filmes <span class="op">=</span> pd.read_csv(<span class="st">"https://eps7008ufsc.netlify.app/pydata3//imdb_filmes.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="15345008-adcf-4949-ac7f-28b9c4773228" class="cell" data-executioncancelledat="null" data-executiontime="42" data-lastexecutedat="1727203262309" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="imdb_filmes.head()" data-outputsmetadata="{&quot;0&quot;:{&quot;height&quot;:239,&quot;type&quot;:&quot;dataFrame&quot;}}" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>imdb_filmes.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">id_filme</th>
+<th data-quarto-table-cell-role="th">titulo</th>
+<th data-quarto-table-cell-role="th">ano</th>
+<th data-quarto-table-cell-role="th">data_lancamento</th>
+<th data-quarto-table-cell-role="th">generos</th>
+<th data-quarto-table-cell-role="th">duracao</th>
+<th data-quarto-table-cell-role="th">pais</th>
+<th data-quarto-table-cell-role="th">idioma</th>
+<th data-quarto-table-cell-role="th">orcamento</th>
+<th data-quarto-table-cell-role="th">receita</th>
+<th data-quarto-table-cell-role="th">receita_eua</th>
+<th data-quarto-table-cell-role="th">nota_imdb</th>
+<th data-quarto-table-cell-role="th">num_avaliacoes</th>
+<th data-quarto-table-cell-role="th">direcao</th>
+<th data-quarto-table-cell-role="th">roteiro</th>
+<th data-quarto-table-cell-role="th">producao</th>
+<th data-quarto-table-cell-role="th">elenco</th>
+<th data-quarto-table-cell-role="th">descricao</th>
+<th data-quarto-table-cell-role="th">num_criticas_publico</th>
+<th data-quarto-table-cell-role="th">num_criticas_critica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>tt0092699</td>
+<td>Broadcast News</td>
+<td>1987.0</td>
+<td>1988-04-01</td>
+<td>Comedy, Drama, Romance</td>
+<td>133</td>
+<td>USA</td>
+<td>English, Spanish, French, German</td>
+<td>20000000.0</td>
+<td>67331309.0</td>
+<td>51249404.0</td>
+<td>7.2</td>
+<td>26257</td>
+<td>James L. Brooks</td>
+<td>James L. Brooks</td>
+<td>Amercent Films</td>
+<td>William Hurt, Albert Brooks, Holly Hunter, Rob...</td>
+<td>Take two rival television reporters: one hands...</td>
+<td>142.0</td>
+<td>62.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>tt0037931</td>
+<td>Murder, He Says</td>
+<td>1945.0</td>
+<td>1945-06-23</td>
+<td>Comedy, Crime, Mystery</td>
+<td>91</td>
+<td>USA</td>
+<td>English</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>7.1</td>
+<td>1639</td>
+<td>George Marshall</td>
+<td>Lou Breslow, Jack Moffitt</td>
+<td>Paramount Pictures</td>
+<td>Fred MacMurray, Helen Walker, Marjorie Main, J...</td>
+<td>A pollster stumbles on a family of murderous h...</td>
+<td>35.0</td>
+<td>10.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>tt0183505</td>
+<td>Me, Myself &amp; Irene</td>
+<td>2000.0</td>
+<td>2000-09-08</td>
+<td>Comedy</td>
+<td>116</td>
+<td>USA</td>
+<td>English, German</td>
+<td>51000000.0</td>
+<td>149270999.0</td>
+<td>90570999.0</td>
+<td>6.6</td>
+<td>219069</td>
+<td>Bobby Farrelly, Peter Farrelly</td>
+<td>Peter Farrelly, Mike Cerrone</td>
+<td>Twentieth Century Fox</td>
+<td>Jim Carrey, Renée Zellweger, Anthony Anderson,...</td>
+<td>A nice-guy cop with Dissociative Identity Diso...</td>
+<td>502.0</td>
+<td>161.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>tt0033945</td>
+<td>Never Give a Sucker an Even Break</td>
+<td>1941.0</td>
+<td>1947-05-02</td>
+<td>Comedy, Musical</td>
+<td>71</td>
+<td>USA</td>
+<td>English</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>7.2</td>
+<td>2108</td>
+<td>Edward F. Cline</td>
+<td>John T. Neville, Prescott Chaplin</td>
+<td>Universal Pictures</td>
+<td>W.C. Fields, Gloria Jean, Leon Errol, Billy Le...</td>
+<td>A filmmaker attempts to sell a surreal script ...</td>
+<td>35.0</td>
+<td>18.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>tt0372122</td>
+<td>Adam &amp; Steve</td>
+<td>2005.0</td>
+<td>2007-05-17</td>
+<td>Comedy, Drama, Music</td>
+<td>99</td>
+<td>USA</td>
+<td>English</td>
+<td>NaN</td>
+<td>309404.0</td>
+<td>309404.0</td>
+<td>5.9</td>
+<td>2953</td>
+<td>Craig Chester</td>
+<td>Craig Chester</td>
+<td>Funny Boy Films</td>
+<td>Malcolm Gets, Cary Curran, Craig Chester, Park...</td>
+<td>Follows two New York city couples -- one heter...</td>
+<td>48.0</td>
+<td>15.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<section id="converter-a-coluna-data_lancamento-em-data" class="level1">
+<h1>Converter a coluna data_lancamento em data</h1>
+<div id="b5e4c144-9cad-4e40-824f-ee986cc81079" class="cell" data-executioncancelledat="null" data-executiontime="21" data-lastexecutedat="1727203416103" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="imdb_filmes.info()" data-outputsmetadata="{&quot;0&quot;:{&quot;height&quot;:584,&quot;type&quot;:&quot;stream&quot;}}" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>imdb_filmes.info()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'pandas.core.frame.DataFrame'&gt;
+RangeIndex: 11340 entries, 0 to 11339
+Data columns (total 20 columns):
+ #   Column                Non-Null Count  Dtype  
+---  ------                --------------  -----  
+ 0   id_filme              11340 non-null  object 
+ 1   titulo                11340 non-null  object 
+ 2   ano                   11339 non-null  float64
+ 3   data_lancamento       11340 non-null  object 
+ 4   generos               11340 non-null  object 
+ 5   duracao               11340 non-null  int64  
+ 6   pais                  11340 non-null  object 
+ 7   idioma                11265 non-null  object 
+ 8   orcamento             6389 non-null   float64
+ 9   receita               6366 non-null   float64
+ 10  receita_eua           5997 non-null   float64
+ 11  nota_imdb             11340 non-null  float64
+ 12  num_avaliacoes        11340 non-null  int64  
+ 13  direcao               11340 non-null  object 
+ 14  roteiro               11325 non-null  object 
+ 15  producao              11220 non-null  object 
+ 16  elenco                11336 non-null  object 
+ 17  descricao             11326 non-null  object 
+ 18  num_criticas_publico  11330 non-null  float64
+ 19  num_criticas_critica  11300 non-null  float64
+dtypes: float64(7), int64(2), object(11)
+memory usage: 1.7+ MB</code></pre>
+</div>
+</div>
+<div id="e3214454-1a0c-4e56-aa37-2df59bda2805" class="cell" data-executioncancelledat="null" data-executiontime="57" data-lastexecutedat="1727203945197" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="imdb_filmes['data_lancamento']=pd.to_datetime(imdb_filmes['data_lancamento'], format='%Y-%m-%d', errors='coerce')" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>imdb_filmes[<span class="st">'data_lancamento'</span>]<span class="op">=</span>pd.to_datetime(imdb_filmes[<span class="st">'data_lancamento'</span>], <span class="bu">format</span><span class="op">=</span><span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st">'</span>,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>errors<span class="op">=</span><span class="st">'coerce'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="73b3623c-5b64-4937-836e-07ad152d6eea" class="cell" data-executioncancelledat="null" data-executiontime="22" data-lastexecutedat="1727203959563" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="imdb_filmes.info()" data-outputsmetadata="{&quot;0&quot;:{&quot;height&quot;:584,&quot;type&quot;:&quot;stream&quot;}}" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>imdb_filmes.info()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'pandas.core.frame.DataFrame'&gt;
+RangeIndex: 11340 entries, 0 to 11339
+Data columns (total 20 columns):
+ #   Column                Non-Null Count  Dtype         
+---  ------                --------------  -----         
+ 0   id_filme              11340 non-null  object        
+ 1   titulo                11340 non-null  object        
+ 2   ano                   11339 non-null  float64       
+ 3   data_lancamento       11339 non-null  datetime64[ns]
+ 4   generos               11340 non-null  object        
+ 5   duracao               11340 non-null  int64         
+ 6   pais                  11340 non-null  object        
+ 7   idioma                11265 non-null  object        
+ 8   orcamento             6389 non-null   float64       
+ 9   receita               6366 non-null   float64       
+ 10  receita_eua           5997 non-null   float64       
+ 11  nota_imdb             11340 non-null  float64       
+ 12  num_avaliacoes        11340 non-null  int64         
+ 13  direcao               11340 non-null  object        
+ 14  roteiro               11325 non-null  object        
+ 15  producao              11220 non-null  object        
+ 16  elenco                11336 non-null  object        
+ 17  descricao             11326 non-null  object        
+ 18  num_criticas_publico  11330 non-null  float64       
+ 19  num_criticas_critica  11300 non-null  float64       
+dtypes: datetime64[ns](1), float64(7), int64(2), object(10)
+memory usage: 1.7+ MB</code></pre>
+</div>
+</div>
+</section>
+<section id="gráfico-de-dispersão" class="level1">
+<h1>Gráfico de Dispersão</h1>
+<p>::: {#83b69b37-531e-41a9-adc5-2f985a4e7232 .cell executionCancelledAt=‘null’ executionTime=‘299’ lastExecutedAt=‘1727205674703’ lastExecutedByKernel=‘ad649a6e-ec2d-42a8-84fe-08040f007a70’ lastScheduledRunId=‘null’ lastSuccessfullyExecutedCode=’num_cols = imdb_filmes.select_dtypes(include=['int64', 'float64'])</p>
+<p>plt.scatter(imdb_filmes['orcamento'], imdb_filmes['receita'], color=“#C76EE0”, alpha=0.3) plt.title('Relação entre Orçamento (x) e Receita (y)') plt.xlabel('Orçamento (x100 Milhões USD)') plt.ylabel('Receita (Bilhões USD)') plt.show()’ execution_count=15}</p>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>num_cols <span class="op">=</span> imdb_filmes.select_dtypes(include<span class="op">=</span>[<span class="st">'int64'</span>, <span class="st">'float64'</span>])</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>plt.scatter(imdb_filmes[<span class="st">'orcamento'</span>], imdb_filmes[<span class="st">'receita'</span>], color<span class="op">=</span><span class="st">"#C76EE0"</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Relação entre Orçamento (x) e Receita (y)'</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Orçamento (x100 Milhões USD)'</span>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Receita (Bilhões USD)'</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook_files/figure-html/cell-8-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<p>:::</p>
+</section>
+<section id="gráfico-de-barras" class="level1">
+<h1>Gráfico de Barras</h1>
+<div id="5698631b-0426-4c2f-b791-ccd156a5aa16" class="cell" data-executioncancelledat="null" data-executiontime="49" data-lastexecutedat="1727205889297" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="imdb_summary = imdb_filmes.sort_values('nota_imdb', ascending=False).head(8) imdb_summary" data-outputsmetadata="{&quot;0&quot;:{&quot;height&quot;:316,&quot;type&quot;:&quot;dataFrame&quot;}}" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>imdb_summary <span class="op">=</span> imdb_filmes.sort_values(<span class="st">'nota_imdb'</span>,</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">8</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>imdb_summary</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="16">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">id_filme</th>
+<th data-quarto-table-cell-role="th">titulo</th>
+<th data-quarto-table-cell-role="th">ano</th>
+<th data-quarto-table-cell-role="th">data_lancamento</th>
+<th data-quarto-table-cell-role="th">generos</th>
+<th data-quarto-table-cell-role="th">duracao</th>
+<th data-quarto-table-cell-role="th">pais</th>
+<th data-quarto-table-cell-role="th">idioma</th>
+<th data-quarto-table-cell-role="th">orcamento</th>
+<th data-quarto-table-cell-role="th">receita</th>
+<th data-quarto-table-cell-role="th">receita_eua</th>
+<th data-quarto-table-cell-role="th">nota_imdb</th>
+<th data-quarto-table-cell-role="th">num_avaliacoes</th>
+<th data-quarto-table-cell-role="th">direcao</th>
+<th data-quarto-table-cell-role="th">roteiro</th>
+<th data-quarto-table-cell-role="th">producao</th>
+<th data-quarto-table-cell-role="th">elenco</th>
+<th data-quarto-table-cell-role="th">descricao</th>
+<th data-quarto-table-cell-role="th">num_criticas_publico</th>
+<th data-quarto-table-cell-role="th">num_criticas_critica</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">5638</td>
+<td>tt0111161</td>
+<td>The Shawshank Redemption</td>
+<td>1994.0</td>
+<td>1995-02-10</td>
+<td>Drama</td>
+<td>142</td>
+<td>USA</td>
+<td>English</td>
+<td>25000000.0</td>
+<td>28815245.0</td>
+<td>28699976.0</td>
+<td>9.3</td>
+<td>2278845</td>
+<td>Frank Darabont</td>
+<td>Stephen King, Frank Darabont</td>
+<td>Castle Rock Entertainment</td>
+<td>Tim Robbins, Morgan Freeman, Bob Gunton, Willi...</td>
+<td>Two imprisoned men bond over a number of years...</td>
+<td>8232.0</td>
+<td>164.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">2899</td>
+<td>tt10218912</td>
+<td>As I Am</td>
+<td>2019.0</td>
+<td>2019-12-06</td>
+<td>Drama, Fantasy, Romance</td>
+<td>62</td>
+<td>USA</td>
+<td>English</td>
+<td>10000.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>9.3</td>
+<td>1173</td>
+<td>Anthony Bawn</td>
+<td>Anthony Bawn</td>
+<td>APB Production</td>
+<td>Andre Myers, Jerimiyah Dunbar, Rodney Chester,...</td>
+<td>A story of a young man running from the truth ...</td>
+<td>5.0</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4668</td>
+<td>tt6735740</td>
+<td>Love in Kilnerry</td>
+<td>2019.0</td>
+<td>2019-06-23</td>
+<td>Comedy</td>
+<td>100</td>
+<td>USA</td>
+<td>English</td>
+<td>3000000.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>9.3</td>
+<td>1239</td>
+<td>Daniel Keith, Snorri Sturluson</td>
+<td>Daniel Keith</td>
+<td>Archway Pictures</td>
+<td>Daniel Keith, Kathy Searle, Tony Triano, James...</td>
+<td>The elderly resident of a small remote town pa...</td>
+<td>17.0</td>
+<td>11.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">8117</td>
+<td>tt0068646</td>
+<td>The Godfather</td>
+<td>1972.0</td>
+<td>1972-09-21</td>
+<td>Crime, Drama</td>
+<td>175</td>
+<td>USA</td>
+<td>English, Italian, Latin</td>
+<td>6000000.0</td>
+<td>246120974.0</td>
+<td>134966411.0</td>
+<td>9.2</td>
+<td>1572674</td>
+<td>Francis Ford Coppola</td>
+<td>Mario Puzo, Francis Ford Coppola</td>
+<td>Paramount Pictures</td>
+<td>Marlon Brando, Al Pacino, James Caan, Richard ...</td>
+<td>The aging patriarch of an organized crime dyna...</td>
+<td>3977.0</td>
+<td>253.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">10385</td>
+<td>tt5980638</td>
+<td>The Transcendents</td>
+<td>2018.0</td>
+<td>2020-06-19</td>
+<td>Music, Mystery, Thriller</td>
+<td>96</td>
+<td>USA</td>
+<td>English</td>
+<td>90000.0</td>
+<td>1090.0</td>
+<td>1090.0</td>
+<td>9.2</td>
+<td>1450</td>
+<td>Derek Ahonen</td>
+<td>Derek Ahonen</td>
+<td>NaN</td>
+<td>Rob Franco, Savannah Welch, Kathy Valentine, W...</td>
+<td>Roger, a Rasputin-like drifter, is in search o...</td>
+<td>3.0</td>
+<td>4.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3475</td>
+<td>tt0071562</td>
+<td>The Godfather: Part II</td>
+<td>1974.0</td>
+<td>1975-09-25</td>
+<td>Crime, Drama</td>
+<td>202</td>
+<td>USA</td>
+<td>English, Italian, Spanish, Latin, Sicilian</td>
+<td>13000000.0</td>
+<td>48035783.0</td>
+<td>47834595.0</td>
+<td>9.0</td>
+<td>1098714</td>
+<td>Francis Ford Coppola</td>
+<td>Francis Ford Coppola, Mario Puzo</td>
+<td>Paramount Pictures</td>
+<td>Al Pacino, Robert Duvall, Diane Keaton, Robert...</td>
+<td>The early life and career of Vito Corleone in ...</td>
+<td>1030.0</td>
+<td>178.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">3269</td>
+<td>tt0110912</td>
+<td>Pulp Fiction</td>
+<td>1994.0</td>
+<td>1994-10-28</td>
+<td>Crime, Drama</td>
+<td>154</td>
+<td>USA</td>
+<td>English, Spanish, French</td>
+<td>8000000.0</td>
+<td>222831817.0</td>
+<td>107928762.0</td>
+<td>8.9</td>
+<td>1780147</td>
+<td>Quentin Tarantino</td>
+<td>Quentin Tarantino, Roger Avary</td>
+<td>Miramax</td>
+<td>Tim Roth, Amanda Plummer, Laura Lovelace, John...</td>
+<td>The lives of two mob hitmen, a boxer, a gangst...</td>
+<td>3058.0</td>
+<td>289.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">344</td>
+<td>tt0050083</td>
+<td>12 Angry Men</td>
+<td>1957.0</td>
+<td>1957-09-04</td>
+<td>Crime, Drama</td>
+<td>96</td>
+<td>USA</td>
+<td>English</td>
+<td>350000.0</td>
+<td>576.0</td>
+<td>NaN</td>
+<td>8.9</td>
+<td>668473</td>
+<td>Sidney Lumet</td>
+<td>Reginald Rose, Reginald Rose</td>
+<td>Orion-Nova Productions</td>
+<td>Martin Balsam, John Fiedler, Lee J. Cobb, E.G....</td>
+<td>A jury holdout attempts to prevent a miscarria...</td>
+<td>1605.0</td>
+<td>149.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="c661104a-c6cc-49e7-b492-914594c77c5d" class="cell" data-executioncancelledat="null" data-executiontime="166" data-lastexecutedat="1727206086293" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="plt.bar(imdb_summary['titulo'], imdb_summary['nota_imdb']) plt.show()" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>plt.bar(imdb_summary[<span class="st">'titulo'</span>], imdb_summary[<span class="st">'nota_imdb'</span>])</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook_files/figure-html/cell-11-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="77fb42bd-3a2b-4303-804c-9915cb782499" class="cell" data-executioncancelledat="null" data-executiontime="236" data-lastexecutedat="1727206428597" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="plt.barh(imdb_summary['titulo'], imdb_summary['nota_imdb'],           color=&quot;#E07B6E&quot;) plt.title('Os oito filmes mais bem avaliados no IMDb') plt.xlabel('Nota IMDb') plt.show()" data-execution_count="18">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>plt.barh(imdb_summary[<span class="st">'titulo'</span>], imdb_summary[<span class="st">'nota_imdb'</span>], </span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>         color<span class="op">=</span><span class="st">"#E07B6E"</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Os oito filmes mais bem avaliados no IMDb'</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Nota IMDb'</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook_files/figure-html/cell-12-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="gráfico-de-linha" class="level1">
+<h1>Gráfico de Linha</h1>
+<div id="df4848ed-e030-4512-99af-2115f2586650" class="cell" data-executioncancelledat="null" data-executiontime="778" data-lastexecutedat="1727206823604" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="plt.plot(imdb_filmes['data_lancamento'],          imdb_filmes['nota_imdb']) plt.show()" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>plt.plot(imdb_filmes[<span class="st">'data_lancamento'</span>],</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>         imdb_filmes[<span class="st">'nota_imdb'</span>])</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>::: {#db98a6f1-4400-4983-b7e6-8ea99a0707a7 .cell executionCancelledAt=‘null’ executionTime=‘53’ lastExecutedAt=‘1727207181129’ lastExecutedByKernel=‘ad649a6e-ec2d-42a8-84fe-08040f007a70’ lastScheduledRunId=‘null’ lastSuccessfullyExecutedCode=’imdb_anual = imdb_filmes.groupby(pd.Grouper(key='data_lancamento', freq='Y'))['nota_imdb'].mean()</p>
+<p>imdb_anual.head()’ outputsMetadata=‘{“0”:{“height”:221,“type”:“dataFrame”}}’ execution_count=20}</p>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>imdb_anual <span class="op">=</span> imdb_filmes.groupby(pd.Grouper(key<span class="op">=</span><span class="st">'data_lancamento'</span>, freq<span class="op">=</span><span class="st">'Y'</span>))[<span class="st">'nota_imdb'</span>].mean()</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>imdb_anual.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="20">
+<pre><code>data_lancamento
+1914-12-31    6.266667
+1915-12-31    6.566667
+1916-12-31    6.200000
+1917-12-31    6.700000
+1918-12-31    6.925000
+Name: nota_imdb, dtype: float64</code></pre>
+</div>
+<p>:::</p>
+<div id="8de1285d-28c2-463a-961f-16161afc6f81" class="cell" data-executioncancelledat="null" data-executiontime="199" data-lastexecutedat="1727207721461" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="plt.plot(imdb_anual) plt.yticks(np.arange(0, 10, 1)) plt.show()" data-execution_count="21">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>plt.plot(imdb_anual)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>plt.yticks(np.arange(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">1</span>))</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook_files/figure-html/cell-15-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>mais de uma linha no mesmo gráfico</p>
+<div id="9d6d7b0f-8c5a-4b69-972c-0fc0ab3e0800" class="cell" data-executioncancelledat="null" data-executiontime="50" data-lastexecutedat="1727208057510" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="imdb_anual_25th = imdb_filmes.groupby(pd.Grouper(key='data_lancamento', freq='Y'))['nota_imdb'].quantile(0.25) imdb_anual_75th = imdb_filmes.groupby(pd.Grouper(key='data_lancamento', freq='Y'))['nota_imdb'].quantile(0.75)" data-execution_count="22">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>imdb_anual_25th <span class="op">=</span> imdb_filmes.groupby(pd.Grouper(key<span class="op">=</span><span class="st">'data_lancamento'</span>, freq<span class="op">=</span><span class="st">'Y'</span>))[<span class="st">'nota_imdb'</span>].quantile(<span class="fl">0.25</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>imdb_anual_75th <span class="op">=</span> imdb_filmes.groupby(pd.Grouper(key<span class="op">=</span><span class="st">'data_lancamento'</span>, freq<span class="op">=</span><span class="st">'Y'</span>))[<span class="st">'nota_imdb'</span>].quantile(<span class="fl">0.75</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="71ff34e8-e696-48df-a3e9-a484f2c7e9fe" class="cell" data-executioncancelledat="null" data-executiontime="54" data-lastexecutedat="1727208570665" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="imdb_anual.info()" data-outputsmetadata="{&quot;0&quot;:{&quot;height&quot;:185,&quot;type&quot;:&quot;stream&quot;}}" data-execution_count="23">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>imdb_anual.info()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'pandas.core.series.Series'&gt;
+DatetimeIndex: 107 entries, 1914-12-31 to 2020-12-31
+Series name: nota_imdb
+Non-Null Count  Dtype  
+--------------  -----  
+107 non-null    float64
+dtypes: float64(1)
+memory usage: 1.7 KB</code></pre>
+</div>
+</div>
+<div id="630af631-80d6-43ae-8bf8-0c9458e74efb" class="cell" data-executioncancelledat="null" data-executiontime="300" data-lastexecutedat="1727208499186" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="plt.plot(imdb_anual, label='Média') plt.plot(imdb_anual_25th, label='Percentil 25') plt.plot(imdb_anual_75th, label='Percentil 75') plt.yticks(np.arange(0, 10, 1)) plt.title('A nota IMDB vem caindo ao longo do tempo') plt.ylabel('Nota IMDB') plt.legend() plt.show()" data-execution_count="24">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>plt.plot(imdb_anual, label<span class="op">=</span><span class="st">'Média'</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>plt.plot(imdb_anual_25th, label<span class="op">=</span><span class="st">'Percentil 25'</span>)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>plt.plot(imdb_anual_75th, label<span class="op">=</span><span class="st">'Percentil 75'</span>)</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>plt.yticks(np.arange(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">1</span>))</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'A nota IMDB vem caindo ao longo do tempo'</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Nota IMDB'</span>)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook_files/figure-html/cell-18-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="gráfico-de-boxplot" class="level1">
+<h1>Gráfico de Boxplot</h1>
+<p>::: {#bfa51971-6f87-4b31-a7ae-2ce99518f514 .cell executionCancelledAt=‘null’ executionTime=‘49’ lastExecutedAt=‘1727209123357’ lastExecutedByKernel=‘ad649a6e-ec2d-42a8-84fe-08040f007a70’ lastScheduledRunId=‘null’ lastSuccessfullyExecutedCode=’imdb_filmes['ano'] = imdb_filmes['data_lancamento'].dt.year</p>
+<p>imdb_filmes['decada'] = imdb_filmes['ano'] // 10 * 10</p>
+<p>imdb_filmes['decada'].astype('category')</p>
+<p>imdb_filmes.head(4)’ outputsMetadata=‘{“0”:{“height”:204,“type”:“dataFrame”}}’ execution_count=25}</p>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>imdb_filmes[<span class="st">'ano'</span>] <span class="op">=</span> imdb_filmes[<span class="st">'data_lancamento'</span>].dt.year</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>imdb_filmes[<span class="st">'decada'</span>] <span class="op">=</span> imdb_filmes[<span class="st">'ano'</span>] <span class="op">//</span> <span class="dv">10</span> <span class="op">*</span> <span class="dv">10</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>imdb_filmes[<span class="st">'decada'</span>].astype(<span class="st">'category'</span>)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>imdb_filmes.head(<span class="dv">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="25">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">id_filme</th>
+<th data-quarto-table-cell-role="th">titulo</th>
+<th data-quarto-table-cell-role="th">ano</th>
+<th data-quarto-table-cell-role="th">data_lancamento</th>
+<th data-quarto-table-cell-role="th">generos</th>
+<th data-quarto-table-cell-role="th">duracao</th>
+<th data-quarto-table-cell-role="th">pais</th>
+<th data-quarto-table-cell-role="th">idioma</th>
+<th data-quarto-table-cell-role="th">orcamento</th>
+<th data-quarto-table-cell-role="th">receita</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">nota_imdb</th>
+<th data-quarto-table-cell-role="th">num_avaliacoes</th>
+<th data-quarto-table-cell-role="th">direcao</th>
+<th data-quarto-table-cell-role="th">roteiro</th>
+<th data-quarto-table-cell-role="th">producao</th>
+<th data-quarto-table-cell-role="th">elenco</th>
+<th data-quarto-table-cell-role="th">descricao</th>
+<th data-quarto-table-cell-role="th">num_criticas_publico</th>
+<th data-quarto-table-cell-role="th">num_criticas_critica</th>
+<th data-quarto-table-cell-role="th">decada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>tt0092699</td>
+<td>Broadcast News</td>
+<td>1988.0</td>
+<td>1988-04-01</td>
+<td>Comedy, Drama, Romance</td>
+<td>133</td>
+<td>USA</td>
+<td>English, Spanish, French, German</td>
+<td>20000000.0</td>
+<td>67331309.0</td>
+<td>...</td>
+<td>7.2</td>
+<td>26257</td>
+<td>James L. Brooks</td>
+<td>James L. Brooks</td>
+<td>Amercent Films</td>
+<td>William Hurt, Albert Brooks, Holly Hunter, Rob...</td>
+<td>Take two rival television reporters: one hands...</td>
+<td>142.0</td>
+<td>62.0</td>
+<td>1980.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>tt0037931</td>
+<td>Murder, He Says</td>
+<td>1945.0</td>
+<td>1945-06-23</td>
+<td>Comedy, Crime, Mystery</td>
+<td>91</td>
+<td>USA</td>
+<td>English</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>7.1</td>
+<td>1639</td>
+<td>George Marshall</td>
+<td>Lou Breslow, Jack Moffitt</td>
+<td>Paramount Pictures</td>
+<td>Fred MacMurray, Helen Walker, Marjorie Main, J...</td>
+<td>A pollster stumbles on a family of murderous h...</td>
+<td>35.0</td>
+<td>10.0</td>
+<td>1940.0</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>tt0183505</td>
+<td>Me, Myself &amp; Irene</td>
+<td>2000.0</td>
+<td>2000-09-08</td>
+<td>Comedy</td>
+<td>116</td>
+<td>USA</td>
+<td>English, German</td>
+<td>51000000.0</td>
+<td>149270999.0</td>
+<td>...</td>
+<td>6.6</td>
+<td>219069</td>
+<td>Bobby Farrelly, Peter Farrelly</td>
+<td>Peter Farrelly, Mike Cerrone</td>
+<td>Twentieth Century Fox</td>
+<td>Jim Carrey, Renée Zellweger, Anthony Anderson,...</td>
+<td>A nice-guy cop with Dissociative Identity Diso...</td>
+<td>502.0</td>
+<td>161.0</td>
+<td>2000.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>tt0033945</td>
+<td>Never Give a Sucker an Even Break</td>
+<td>1947.0</td>
+<td>1947-05-02</td>
+<td>Comedy, Musical</td>
+<td>71</td>
+<td>USA</td>
+<td>English</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>...</td>
+<td>7.2</td>
+<td>2108</td>
+<td>Edward F. Cline</td>
+<td>John T. Neville, Prescott Chaplin</td>
+<td>Universal Pictures</td>
+<td>W.C. Fields, Gloria Jean, Leon Errol, Billy Le...</td>
+<td>A filmmaker attempts to sell a surreal script ...</td>
+<td>35.0</td>
+<td>18.0</td>
+<td>1940.0</td>
+</tr>
+</tbody>
+</table>
+
+<p>4 rows × 21 columns</p>
+</div>
+</div>
+<p>:::</p>
+<div id="7418fd36-0814-4635-823e-5fc3b38f7b7a" class="cell" data-executioncancelledat="null" data-executiontime="611" data-lastexecutedat="1727209279479" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="import seaborn as sns" data-execution_count="26">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="5f78fcd5-6acc-4bf8-8a5a-8af9af80f9d5" class="cell" data-executioncancelledat="null" data-executiontime="684" data-lastexecutedat="1727209803990" data-lastexecutedbykernel="ad649a6e-ec2d-42a8-84fe-08040f007a70" data-lastscheduledrunid="null" data-lastsuccessfullyexecutedcode="plt.figure(figsize=(15,8)) sns.boxplot(x='decada', y='nota_imdb', data=imdb_filmes, showmeans=True, hue='decada') plt.title('Distribuição das notas IMDb por década') plt.show()" data-execution_count="27">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">15</span>,<span class="dv">8</span>))</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>sns.boxplot(x<span class="op">=</span><span class="st">'decada'</span>, y<span class="op">=</span><span class="st">'nota_imdb'</span>, data<span class="op">=</span>imdb_filmes, showmeans<span class="op">=</span><span class="va">True</span>, hue<span class="op">=</span><span class="st">'decada'</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Distribuição das notas IMDb por década'</span>)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="notebook_files/figure-html/cell-21-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
